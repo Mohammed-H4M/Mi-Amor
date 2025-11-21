@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Birthday, Safa 🎂💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #ffe2f5, #fde6d4, #f9f9ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      color: #333;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 1000px;
+      background: #ffffffcc;
+      backdrop-filter: blur(14px);
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+      padding: 24px 20px 28px;
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 100; /* above background hearts/flowers */
+    }
+
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-start;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      padding-bottom: 14px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff9ac5, #ffc38a);
+      color: #fff;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .to-name {
+      font-size: 16px;
+      opacity: 0.75;
+    }
+
+    .date {
+      font-size: 13px;
+      opacity: 0.7;
+    }
+
+    .heart-line {
+      margin-top: 6px;
+      font-size: 18px;
+    }
+
+    .heart-line span {
+      display: inline-block;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .heart-line span:nth-child(2) { animation-delay: 0.3s; }
+    .heart-line span:nth-child(3) { animation-delay: 0.6s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* together time */
+    #together-time {
+      font-size: 13px;
+      margin-bottom: 14px;
+      opacity: 0.9;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #fff7fb;
+      border: 1px dashed rgba(255, 155, 191, 0.6);
+      display: inline-block;
+    }
+
+    /* Top tabs - Option 3 app-style cards */
+    .top-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .tab-card {
+      border: none;
+      width: 110px;
+      padding: 10px 8px;
+      border-radius: 18px;
+      cursor: pointer;
+      background: #fff;
+      color: #ff5599;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid rgba(255,155,191,0.6);
+      font-size: 12px;
+    }
+
+    .tab-card .icon {
+      font-size: 18px;
+    }
+
+    .tab-card .label {
+      font-size: 11px;
+    }
+
+    .tab-card.active {
+      background: linear-gradient(135deg, #ff9ac5, #ffc38a);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .tab-card.disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .note {
+      background: linear-gradient(145deg, #fffdfb, #fff7fc);
+      border-radius: 18px;
+      padding: 18px 16px 20px;
+      border: 1px solid rgba(255, 155, 191, 0.3);
+      margin-bottom: 18px;
+    }
+
+    .note-heading {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .note-body {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #444;
+      white-space: pre-line;
+    }
+
+    .signature {
+      margin-top: 14px;
+      font-size: 13px;
+      opacity: 0.8;
+    }
+
+    .signature span {
+      font-weight: 600;
+    }
+
+    .section-heading {
+      margin-top: 20px;
+      margin-bottom: 10px;
+      font-size: 18px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-sub {
+      font-size: 12px;
+      opacity: 0.75;
+      margin-bottom: 14px;
+    }
+
+    .big-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+    }
+
+    .scroll-grid {
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .photo {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transform: translateY(0);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      background: #000;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      flex: 0 0 auto;
+    }
+
+    .photo .caption {
+      font-size: 11px;
+      padding: 6px 8px 8px;
+      background: #fff;
+      color: #555;
+      flex: 0 0 auto;
+    }
+
+    .photo:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.16);
+    }
+
+    .footer {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 11px;
+      opacity: 0.7;
+    }
+
+    /* Question blocks */
+    .question-block {
+      margin-top: 12px;
+      padding: 14px 12px;
+      border-radius: 14px;
+      background: #fff5fb;
+      border: 1px dashed rgba(255, 155, 191, 0.6);
+      font-size: 14px;
+    }
+
+    .question-block p {
+      margin-bottom: 10px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 500;
+      background: linear-gradient(135deg, #ff9ac5, #ffc38a);
+      color: white;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+
+    .btn.secondary {
+      background: #ffffff;
+      color: #ff5599;
+      border: 1px solid #ff9ac5;
+      box-shadow: none;
+    }
+
+    /* Overlays (password + intro + hearts + kiss + letter GIF) */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .overlay-card {
+      max-width: 420px;
+      width: 100%;
+      background: #fff;
+      border-radius: 22px;
+      padding: 22px 20px 18px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+
+    .overlay-card h2 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .overlay-card p {
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Password overlay background (start photo) */
+    #password-overlay {
+      background:
+        linear-gradient(135deg, rgba(0,0,0,0.35), rgba(0,0,0,0.7)),
+        url("images/start.jpg") center/cover no-repeat;
+    }
+
+    /* Hearts overlay special */
+    #hearts-overlay {
+      z-index: 250;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.1), rgba(0,0,0,0.9));
+      overflow: hidden;
+    }
+
+    .hearts-card {
+      background: rgba(0,0,0,0.5);
+      color: #fff;
+      border: 1px solid rgba(255, 155, 191, 0.7);
+    }
+
+    .hearts-card h2 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .hearts-card p {
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    .floating-heart {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+      animation-name: heart-move;
+      animation-timing-function: ease-out;
+      animation-iteration-count: 1;
+    }
+
+    @keyframes heart-move {
+      0% { opacity: 0; }
+      20% { opacity: 1; }
+      100% {
+        opacity: 0;
+        transform: translate(0, 0) scale(1.3);
+      }
+    }
+
+    /* Background hearts + flowers while reading text */
+    .background-effects {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 50; /* behind the card */
+    }
+
+    .bg-item {
+      position: absolute;
+      bottom: -40px;
+      font-size: 18px;
+      opacity: 0;
+      animation: bg-float-up linear forwards;
+    }
+
+    @keyframes bg-float-up {
+      0% {
+        transform: translateY(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateY(-120vh);
+        opacity: 0;
+      }
+    }
+
+    /* Slideshow */
+    #slideshow-section {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .slideshow-wrapper {
+      margin-top: 10px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #000;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      max-height: 80vh;
+    }
+
+    #slide-image {
+      max-width: 100%;
+      max-height: 80vh;
+      width: auto;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      background: #000;
+      opacity: 1;
+      transition: opacity 0.6s ease-in-out;
+    }
+
+    .slide-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 12px;
+      opacity: 0.8;
+    }
+
+    .slide-btn {
+      border-radius: 999px;
+      border: none;
+      padding: 6px 14px;
+      font-size: 12px;
+      cursor: pointer;
+      background: #fff;
+    }
+
+    .slide-caption {
+      margin-top: 6px;
+      font-size: 12px;
+      text-align: center;
+      color: #555;
+      min-height: 16px;
+    }
+
+    /* Music section buttons */
+    #music-section .btn {
+      font-size: 12px;
+      padding: 7px 14px;
+    }
+
+    /* Password overlay placeholder styling */
+    #password-overlay input::placeholder {
+      color: #ff8fb2;
+      opacity: 0.6;
+    }
+
+    /* Lightbox */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 250;
+    }
+
+    .lightbox-backdrop.active {
+      display: flex;
+    }
+
+    .lightbox {
+      background: #111;
+      border-radius: 16px;
+      padding: 10px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+      position: relative;
+    }
+
+    .lightbox img {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: #fff;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <!-- Secret Date Password Screen -->
+  <div class="overlay" id="password-overlay" style="z-index:300;">
+    <div class="overlay-card" style="background:rgba(255,255,255,0.88);">
+      <h2>Enter the secret date 🔐❤️</h2>
+      <p>This is the date that only we know.</p>
+      
+      <input 
+        id="password-input"
+        type="password"
+        placeholder="DD/MM/YYYY"
+        style="
+          width: 80%;
+          padding: 10px 12px;
+          border-radius: 12px;
+          border: 1px solid #ff9ac5;
+          font-size: 14px;
+          text-align:center;
+          outline:none;
+          margin-bottom:12px;
+        "
+      />
+
+      <div class="btn-row" style="justify-content:center;">
+        <button class="btn" id="password-submit">Enter</button>
+      </div>
+
+      <p id="password-error" style="color:#ff3b6e; margin-top:10px; font-size:13px; display:none;">
+        Nope 😂 Try again my love ❤️
+      </p>
+    </div>
+  </div>
+
+  <!-- Hearts animation overlay (after correct password) -->
+  <div class="overlay hidden" id="hearts-overlay">
+    <div class="overlay-card hearts-card">
+      <h2 id="hearts-message-main">We have been together 💕</h2>
+      <p id="hearts-message-sub">(since 25/7/2025)</p>
+    </div>
+  </div>
+
+  <!-- Intro overlay (after hearts) -->
+  <div class="overlay" id="intro-overlay">
+    <div class="overlay-card" id="intro-step1">
+      <h2>Hey Safa 🎀</h2>
+      <p>Do you want to see your birthday text or no? 👀</p>
+      <div class="btn-row" style="justify-content:center;">
+        <button class="btn" id="see-text-yes">Yes</button>
+        <button class="btn secondary" id="see-text-no">No</button>
+      </div>
+    </div>
+
+    <div class="overlay-card hidden" id="intro-step2">
+      <h2>Think again 😏</h2>
+      <p>Don’t be stupid, this happens once a year!<br>Are you sure you don’t want to see it?</p>
+      <div class="btn-row" style="justify-content:center;">
+        <button class="btn" id="see-text-yes2">no , show me</button>
+        <button class="btn" id="see-text-yes3">no (of course show me)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kiss overlay (after intro yes) -->
+  <div class="overlay hidden" id="kiss-overlay">
+    <div class="overlay-card" id="kiss-step1">
+      <h2>Kiss me first 😘</h2>
+      <p>Before you read your birthday letter, you owe me a kiss.</p>
+      <div class="btn-row" style="justify-content:center;">
+        <button class="btn" id="kiss-btn">💋 Kiss</button>
+      </div>
+    </div>
+    <div class="overlay-card hidden" id="kiss-step2">
+      <h2>Awww, I'm blushing 🥹</h2>
+      <img src="images/blush.gif" alt="Blushing emoji" style="max-width:220px; width:100%; margin:10px auto 16px; display:block; border-radius:18px;">
+      <p>Okay, now you can open your birthday text.</p>
+      <div class="btn-row" style="justify-content:center;">
+        <button class="btn" id="open-letter-btn">Open your letter 💌</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Letter GIF overlay (before showing the letter) -->
+  <div class="overlay hidden" id="letter-gif-overlay">
+    <div class="overlay-card" style="background:transparent; box-shadow:none; border:none;">
+      <img src="images/letter.gif" alt="Opening letter" style="max-width:260px; width:100%; border-radius:22px;">
+    </div>
+  </div>
+
+  <!-- Background hearts & flowers while reading text -->
+  <div class="background-effects" id="background-effects"></div>
+
+  <!-- Main content -->
+  <div class="card hidden" id="main-card">
+    <header class="header">
+      <div class="tag">Birthday Surprise</div>
+      <h1>Happy Birthday, My Love</h1>
+      <div class="to-name">to Safa 🎀</div>
+      <div class="date">22 November 2025</div>
+
+      <div class="heart-line">
+        <span>💗</span><span>💖</span><span>💞</span>
+      </div>
+    </header>
+
+    <!-- Together time badge -->
+    <div id="together-time">
+      We have been together for 0 days and 0 minutes 💕
+    </div>
+
+    <!-- Top app-style tabs -->
+    <nav class="top-tabs">
+      <button class="tab-card active" id="tab-love">
+        <div class="icon">💌</div>
+        <div class="label">Love Letter</div>
+      </button>
+      <button class="tab-card disabled" id="tab-gallery">
+        <div class="icon">📸</div>
+        <div class="label">Gallery</div>
+      </button>
+      <button class="tab-card" id="tab-movies">
+        <div class="icon">🎬</div>
+        <div class="label">Our Movies</div>
+      </button>
+      <button class="tab-card" id="tab-keepsakes">
+        <div class="icon">🎁</div>
+        <div class="label">Keepsakes</div>
+      </button>
+      <button class="tab-card" id="tab-music">
+        <div class="icon">🎵</div>
+        <div class="label">Music</div>
+      </button>
+    </nav>
+
+    <!-- Love note -->
+    <section class="note" id="love-section">
+      <div class="note-heading">
+        <span>📝</span>
+        <div>My message to you</div>
+      </div>
+      <div class="note-body">
+Happy birthday to the most beautiful girl in my entire life.
+Every year you grow more amazing, more loving, and more breathtaking, and every second I fall for you even deeper. I want you to know something from my heart: I will never change. My love for you isn’t something temporary or something that comes and goes — it’s the most constant thing in my life. I will always love you, and I’ll keep loving you more and more every single day.
+
+You are my happiness, my peace, my inspiration, and the person I thank God for every day. No matter what happens, no matter how life goes, my heart is yours. And I can’t wait for the day when we’re finally done with college, when all the stress and busy days are behind us, and we can start the life we dream about — together, married, building a home, waking up next to each other, and never having to say goodbye at the end of the day.
+
+I can already imagine the future with you — the laughter, the memories, the quiet moments, the adventures, the little life we’ll create side by side. You’re the one I want to marry, the one I want to grow old with, and the one I want forever with.
+
+Today is your day, my love, and I hope it’s as beautiful as you are.
+You deserve all the joy in the world, all the love in the world — and I promise I will spend my whole life giving you mine.
+
+Happy birthday, my beautiful Toty.
+Forever yours. ❤️
+      </div>
+
+      <div class="signature">
+        Forever yours,<br />
+        <span>Mohammed</span>
+      </div>
+
+      <!-- Question after text -->
+      <div class="question-block" id="memories-question">
+        <p>Do you want to see some of our memories again? 💫</p>
+        <div class="btn-row">
+          <button class="btn" id="memories-yes">Yes</button>
+          <button class="btn secondary" id="memories-no">No</button>
+        </div>
+      </div>
+
+      <!-- "You will watch it anyway" block -->
+      <div class="question-block hidden" id="memories-force">
+        <p>You will watch it anyways 😈💕</p>
+        <div class="btn-row">
+          <button class="btn" id="memories-yes2">Yes</button>
+          <button class="btn" id="memories-yes3">Yes (show me)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom sections controlled by tabs -->
+    <section id="sections-container">
+      <!-- Gallery / Slideshow -->
+      <section id="slideshow-section" class="hidden">
+        <div class="section-heading">
+          <span>📸</span>
+          <span>Our memories</span>
+        </div>
+        <div class="section-sub">
+          A little slideshow of some of our moments together. Enjoy it with some music. 🤍
+        </div>
+
+        <div class="slideshow-wrapper">
+          <img id="slide-image" src="images/photo1.jpg" alt="Our memory">
+        </div>
+        <div id="slide-caption" class="slide-caption"></div>
+
+        <div class="slide-controls">
+          <button class="slide-btn" id="prev-slide">◀ Previous</button>
+          <span id="slide-counter">1 / 36</span>
+          <button class="slide-btn" id="next-slide">Next ▶</button>
+        </div>
+      </section>
+
+      <!-- Movies section -->
+      <section id="movies-section" class="hidden">
+  <div class="section-heading">
+    <span>🎬</span>
+    <span>Our movies</span>
+  </div>
+  <div class="section-sub">
+    Some of the movies we watched together. 💕<br>
+    <!--(Add more posters in the <code>movies</code> folder, this grid scrolls.)-->
+  </div>
+
+  <div class="big-grid scroll-grid">
+    <div class="photo">
+      <img src="movies/movie1.jpg" alt="Movie 1">
+      <div class="caption">Movie 1 – THE BEST MOVIE SO FAR.</div>
+    </div>
+    <div class="photo">
+      <img src="movies/movie2.jpg" alt="Movie 2">
+      <div class="caption">Movie 2 – THE ONE AND ONLY HORROR.</div>
+    </div>
+    <div class="photo">
+      <img src="movies/movie3.jpg" alt="Movie 3">
+      <div class="caption">Movie 3 – MY STOMACH HURTS SO BAD.</div>
+    </div>
+    <div class="photo">
+      <img src="movies/movie4.jpg" alt="Movie 4">
+      <div class="caption">Movie 4 – YA YOUSSEFFFFFFFFFFF.</div>
+    </div>
+    <div class="photo">
+      <img src="movies/movie5.jpg" alt="Movie 5">
+      <div class="caption">Movie 5 – THANKS GOD ELFOOTA MW23TSH.</div>
+    </div>
+    <div class="photo">
+      <img src="movies/movie6.jpg" alt="Movie 6">
+      <div class="caption">Movie 6 – OUR FIRST ROMANCE MOVIE YET NOT THAT GOOD.</div>
+    </div>
+    <div class="photo">
+      <img src="movies/movie7.jpg" alt="Movie 7">
+      <div class="caption">Movie 7 – OUR FIRST MOVIE.</div>
+    </div>
+    <div class="photo">
+      <img src="movies/movie8.jpg" alt="Movie 8">
+      <div class="caption">Movie 8 – I WANTED TO SIT IN THE BALCONY.</div>
+    </div>
+    <div class="photo">
+      <img src="movies/movie9.jpg" alt="Movie 9">
+      <div class="caption">Movie 9 – MAYBE YOU DONT LIKE IT BUT I DO.</div>
+    </div>
+    <!-- To add more later: copy one <div class="photo"> block and change movie10.jpg, movie11.jpg, ... -->
+  </div>
+</section>
+
+
+      <!-- Keepsakes section -->
+      <section id="keepsakes-section" class="hidden">
+  <div class="section-heading">
+    <span>🎁</span>
+    <span>Keepsakes</span>
+  </div>
+  <div class="section-sub">
+    Little things that mean a lot. 💝
+  </div>
+
+  <div class="big-grid scroll-grid">
+    <div class="photo">
+      <img src="keepsakes/keep1.jpg" alt="Keepsake 1">
+      <div class="caption">Keep 1 – WHEN I CHANGED MY MIND ABOUT NAILS.</div>
+    </div>
+    <div class="photo">
+      <img src="keepsakes/keep2.jpg" alt="Keepsake 2">
+      <div class="caption">Keep 2 – FINALLY OVER.</div>
+    </div>
+    <div class="photo">
+      <img src="keepsakes/keep3.jpg" alt="Keepsake 3">
+      <div class="caption">Keep 3 – I LOVE YOU .</div>
+    </div>
+    <div class="photo">
+      <img src="keepsakes/keep4.jpg" alt="Keepsake 4">
+      <div class="caption">Keep 4 – SWEETS FROM MY SWEETHEART.</div>
+    </div>
+    <div class="photo">
+      <img src="keepsakes/keep5.jpg" alt="Keepsake 5">
+      <div class="caption">Keep 5 – MONEY TALKS.</div>
+    </div>
+    <div class="photo">
+      <img src="keepsakes/keep6.jpg" alt="Keepsake 6">
+      <div class="caption">Keep 6 – MY FIRST KEEPSAKE.</div>
+    </div>
+    <div class="photo">
+      <img src="keepsakes/keep7.jpg" alt="Keepsake 7">
+      <div class="caption">Keep 7 – CINEMA DATES ARE THE BEST.</div>
+    </div>
+    <div class="photo">
+      <img src="keepsakes/keep8.jpg" alt="Keepsake 8">
+      <div class="caption">Keep 8 – FOREVER TAKING YOU ON THOSE TYPE OF DATES.</div>
+    </div>
+    <div class="photo">
+      <img src="keepsakes/keep9.jpg" alt="Keepsake 9">
+      <div class="caption">Keep 9 – MAYBE YOU DONT KNOW THAT I HAVE IT🫣.</div>
+    </div>
+    <div class="photo">
+      <img src="keepsakes/keep10.jpg" alt="Keepsake 10">
+      <div class="caption">Keep 10 – ONE DAY I WILL GIVE YOU BACK ALL THOSE KISSES.</div>
+    </div>
+    <div class="photo">
+      <img src="keepsakes/keep11.jpg" alt="Keepsake 11">
+      <div class="caption">Keep 11 – FOREVER MY FAVOURITE.</div>
+    </div>
+    <div class="photo">
+      <img src="keepsakes/keep12.jpg" alt="Keepsake 12">
+      <div class="caption">Keep 12 – THAT FEELING>>>>.</div>
+    </div>
+    <div class="photo">
+      <img src="keepsakes/keep13.jpg" alt="Keepsake 13">
+      <div class="caption">Keep 13 – YOU KNOW HOW MUCH I LOVE FOOD🤭.</div>
+    </div>
+    <!-- To add more later: copy a block and change keep14.jpg, keep15.jpg, ... -->
+  </div>
+</section>
+
+
+      <!-- Music control section -->
+      <section id="music-section" class="hidden">
+        <div class="section-heading">
+          <span>🎵</span>
+          <span>Music</span>
+        </div>
+        <div class="section-sub">
+          Control the songs playing with your letter and your memories. 💽
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" id="toggle-text-music">Play / Pause letter music</button>
+          <button class="btn secondary" id="toggle-bg-music">Play / Pause memories music</button>
+        </div>
+
+        <p style="font-size:11px; opacity:0.7; margin-top:10px;">
+          When you start the memories slideshow, letter music will pause and memories music will play automatically.
+        </p>
+      </section>
+    </section>
+
+    <div class="footer">
+      Made with ❤️ just for you.
+    </div>
+  </div>
+
+  <!-- Lightbox for enlarged photo (clicking slideshow image) -->
+  <div class="lightbox-backdrop" id="lightbox-backdrop">
+    <div class="lightbox">
+      <button class="lightbox-close" id="lightbox-close">&times;</button>
+      <img src="" alt="Enlarged" id="lightbox-img">
+    </div>
+  </div>
+
+  <!-- Background music (memories) -->
+  <audio id="bg-music" src="audio/romantic.mp3" loop></audio>
+  <!-- Text reading music -->
+  <audio id="text-music" src="audio/text.mp3" loop></audio>
+
+  <script>
+    // Helper: calculate days & minutes together from 25/7/2025
+    function calculateTogether() {
+      const start = new Date(2025, 6, 25, 0, 0, 0); // months 0-based: 6 = July
+      const now = new Date();
+      let diffMs = now - start;
+
+      if (diffMs < 0) {
+        return { days: 0, minutes: 0, future: true };
+      }
+
+      const totalMinutes = Math.floor(diffMs / 60000);
+      const days = Math.floor(totalMinutes / (24 * 60));
+      const minutes = totalMinutes % (24 * 60);
+      return { days, minutes, future: false };
+    }
+
+    // Set header date if placeholder
+    
+
+
+
+    // Together time counter under header
+    function updateTogetherTime() {
+      const togetherEl = document.getElementById("together-time");
+      if (!togetherEl) return;
+
+      const { days, minutes, future } = calculateTogether();
+      if (future) {
+        togetherEl.textContent = "Our journey together starts on 25/7/2025 💕";
+        return;
+      }
+
+      togetherEl.textContent = `We have been together for ${days} days and ${minutes} minutes 💕`;
+    }
+
+    updateTogetherTime();
+    setInterval(updateTogetherTime, 60000); // update every minute
+
+    // Elements
+    const passwordOverlay = document.getElementById("password-overlay");
+    const passwordInput = document.getElementById("password-input");
+    const passwordSubmit = document.getElementById("password-submit");
+    const passwordError = document.getElementById("password-error");
+
+    const heartsOverlay = document.getElementById("hearts-overlay");
+    const heartsMain = document.getElementById("hearts-message-main");
+    const heartsSub = document.getElementById("hearts-message-sub");
+
+    const introOverlay = document.getElementById("intro-overlay");
+    const introStep1 = document.getElementById("intro-step1");
+    const introStep2 = document.getElementById("intro-step2");
+
+    const kissOverlay = document.getElementById("kiss-overlay");
+    const kissStep1 = document.getElementById("kiss-step1");
+    const kissStep2 = document.getElementById("kiss-step2");
+    const kissBtn = document.getElementById("kiss-btn");
+    const openLetterBtn = document.getElementById("open-letter-btn");
+
+    const letterGifOverlay = document.getElementById("letter-gif-overlay");
+
+    const mainCard = document.getElementById("main-card");
+    const bgEffects = document.getElementById("background-effects");
+    let bgInterval = null;
+
+    const bgMusic = document.getElementById("bg-music");
+    const textMusic = document.getElementById("text-music");
+
+    // Tabs
+    const tabLove = document.getElementById("tab-love");
+    const tabGallery = document.getElementById("tab-gallery");
+    const tabMovies = document.getElementById("tab-movies");
+    const tabKeepsakes = document.getElementById("tab-keepsakes");
+    const tabMusic = document.getElementById("tab-music");
+
+    const slideshowSection = document.getElementById("slideshow-section");
+    const moviesSection = document.getElementById("movies-section");
+    const keepsakesSection = document.getElementById("keepsakes-section");
+    const musicSection = document.getElementById("music-section");
+
+    // Slideshow
+    const slideImage = document.getElementById("slide-image");
+    const slideCounter = document.getElementById("slide-counter");
+    const slideCaptionEl = document.getElementById("slide-caption");
+    const prevSlideBtn = document.getElementById("prev-slide");
+    const nextSlideBtn = document.getElementById("next-slide");
+
+    const totalSlides = 36;
+    let currentSlide = 1;
+    let slideInterval = null;
+
+    // Captions for slideshow photos (edit these texts)
+    const slideCaptions = {
+      1: "when your lip glass touched my hand for the first time.",
+      2: "when it touched my hand for the second time ",
+      3: "my favourite person with one of her favourite drink",
+      4: "in my brother's graduation wishing for mine so i can be with you forever",
+      5: "with the most beautiful girl in one of the most beautiful places i have ever been to",
+      6: "my only oxygen source",
+      7: "fullfilling one of your dreams",
+      8: "with my teady bear who stole my heart (not the snow man)",
+      9: "with my two favourite snacks",
+      10: "my clear",
+      11: "our first photo",
+      12: "my cute toty",
+      13: "my princess",
+      14: "my love",
+      15: "my everything",
+      16: "my world",
+      17: "my soulmate",
+      18: "one of my favourite days with you",
+      19: "my better half",
+      20: "my queen",
+      21: "my sunshine",
+      22: "my heart (i am bald here 😂)",
+      23: "my angel",
+      24: "my baby",
+      25: "my darling",
+      26: "my joy",
+      27: "my happiness (one of my favourite photos)",
+      28: "my favourite place with my favourite person",
+      29: "my cutie",
+      30: "my croaissant",
+      31: " koko",
+      32: "my love of my life",
+      33: "my forever",
+      34: "my always",
+      35: "my heart and soul (i can come to you wherever you are 🥹)",
+      36: "whatever happens we will still be together",
+      
+
+      // Add more like 4: "caption", 5: "caption"... if you want
+    };
+
+    // Memories question
+    const memoriesQuestion = document.getElementById("memories-question");
+    const memoriesForce = document.getElementById("memories-force");
+    const memoriesYes = document.getElementById("memories-yes");
+    const memoriesNo = document.getElementById("memories-no");
+    const memoriesYes2 = document.getElementById("memories-yes2");
+    const memoriesYes3 = document.getElementById("memories-yes3");
+
+    // Music controls buttons
+    const toggleTextMusicBtn = document.getElementById("toggle-text-music");
+    const toggleBgMusicBtn = document.getElementById("toggle-bg-music");
+
+    // Lightbox
+    const lightboxBackdrop = document.getElementById("lightbox-backdrop");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxClose = document.getElementById("lightbox-close");
+
+    // Background floating hearts & flowers
+    function spawnBgItem() {
+      if (!bgEffects) return;
+      const span = document.createElement("span");
+      span.classList.add("bg-item");
+      const emojis = ["💗","💖","💘","💝","❤️","💞","🌸","🌺","🌷","🌹","💐"];
+      span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+      const left = Math.random() * 100;
+      span.style.left = left + "vw";
+
+      const size = 16 + Math.random() * 18;
+      span.style.fontSize = size + "px";
+
+      const duration = 7 + Math.random() * 5;
+      span.style.animationDuration = duration + "s";
+
+      bgEffects.appendChild(span);
+      setTimeout(() => span.remove(), duration * 1000 + 500);
+    }
+
+    function startBackgroundFlow() {
+      if (bgInterval) return;
+      bgInterval = setInterval(spawnBgItem, 700);
+      for (let i = 0; i < 5; i++) spawnBgItem();
+    }
+
+    // Tabs behavior: show/hide sections
+    function setActiveTab(tabName) {
+      // reset
+      [tabLove, tabGallery, tabMovies, tabKeepsakes, tabMusic].forEach(btn => {
+        btn.classList.remove("active");
+      });
+      [slideshowSection, moviesSection, keepsakesSection, musicSection].forEach(sec => {
+        sec.classList.add("hidden");
+      });
+
+      if (tabName === "love") {
+        tabLove.classList.add("active");
+      } else if (tabName === "gallery") {
+        tabGallery.classList.add("active");
+        slideshowSection.classList.remove("hidden");
+      } else if (tabName === "movies") {
+        tabMovies.classList.add("active");
+        moviesSection.classList.remove("hidden");
+      } else if (tabName === "keepsakes") {
+        tabKeepsakes.classList.add("active");
+        keepsakesSection.classList.remove("hidden");
+      } else if (tabName === "music") {
+        tabMusic.classList.add("active");
+        musicSection.classList.remove("hidden");
+      }
+    }
+
+    tabLove.addEventListener("click", () => setActiveTab("love"));
+    tabGallery.addEventListener("click", () => {
+      if (tabGallery.classList.contains("disabled")) return;
+      setActiveTab("gallery");
+    });
+    tabMovies.addEventListener("click", () => setActiveTab("movies"));
+    tabKeepsakes.addEventListener("click", () => setActiveTab("keepsakes"));
+    tabMusic.addEventListener("click", () => setActiveTab("music"));
+
+    // Secret date
+    const correctPassword = "25/7/2025";
+
+    function showHeartAnimationThenIntro() {
+      const { days, minutes, future } = calculateTogether();
+      if (future) {
+        heartsMain.textContent = "Our journey together starts soon 💕";
+        heartsSub.textContent = "(25/7/2025)";
+      } else {
+        heartsMain.textContent = `We have been together for ${days} days and ${minutes} minutes 💕`;
+        heartsSub.textContent = "(since 25/7/2025)";
+      }
+
+      heartsOverlay.classList.remove("hidden");
+
+      const heartEmojis = ["💗","💖","💘","💝","❤️","💞"];
+      const numHearts = 45;
+
+      for (let i = 0; i < numHearts; i++) {
+        const span = document.createElement("span");
+        span.classList.add("floating-heart");
+        span.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+
+        span.style.left = "50%";
+        span.style.top = "50%";
+
+        const side = Math.floor(Math.random() * 4);
+        let x = 0, y = 0;
+
+        const distance = 200 + Math.random() * 200;
+        const offset = -100 + Math.random() * 200;
+
+        switch(side) {
+          case 0: x = -distance; y = offset; break;
+          case 1: x = distance; y = offset; break;
+          case 2: x = offset; y = -distance; break;
+          case 3: x = offset; y = distance; break;
+        }
+
+        const scale = 0.7 + Math.random() * 0.9;
+        span.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+
+        const duration = 2.5 + Math.random() * 1.5;
+        span.style.animationDuration = duration + "s";
+
+        heartsOverlay.appendChild(span);
+        setTimeout(() => span.remove(), duration * 1000 + 500);
+      }
+
+      setTimeout(() => {
+        heartsOverlay.classList.add("hidden");
+      }, 3000);
+    }
+
+    passwordSubmit.addEventListener("click", () => {
+      if (passwordInput.value.trim() === correctPassword) {
+        passwordError.style.display = "none";
+        passwordOverlay.style.display = "none";
+        showHeartAnimationThenIntro();
+      } else {
+        passwordError.style.display = "block";
+        passwordInput.value = "";
+      }
+    });
+
+    passwordInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        passwordSubmit.click();
+      }
+    });
+
+    // Intro -> Kiss
+    function goToKissStep() {
+      introOverlay.classList.add("hidden");
+      kissOverlay.classList.remove("hidden");
+    }
+
+    const seeTextYes = document.getElementById("see-text-yes");
+    const seeTextNo = document.getElementById("see-text-no");
+    const seeTextYes2 = document.getElementById("see-text-yes2");
+    const seeTextYes3 = document.getElementById("see-text-yes3");
+
+    seeTextYes.addEventListener("click", goToKissStep);
+    seeTextYes2.addEventListener("click", goToKissStep);
+    seeTextYes3.addEventListener("click", goToKissStep);
+
+    seeTextNo.addEventListener("click", () => {
+      introStep1.classList.add("hidden");
+      introStep2.classList.remove("hidden");
+    });
+
+    kissBtn.addEventListener("click", () => {
+      kissStep1.classList.add("hidden");
+      kissStep2.classList.remove("hidden");
+    });
+
+    function playLetterGifThenShowMain() {
+      kissOverlay.classList.add("hidden");
+      letterGifOverlay.classList.remove("hidden");
+
+      // show GIF for ~3.5 seconds then show letter
+      setTimeout(() => {
+        letterGifOverlay.classList.add("hidden");
+        mainCard.classList.remove("hidden");
+        startBackgroundFlow();
+        if (textMusic) {
+          textMusic.play().catch(() => {});
+        }
+      }, 3500);
+    }
+
+    openLetterBtn.addEventListener("click", playLetterGifThenShowMain);
+
+    // Memories logic
+    function enableGalleryTab() {
+      tabGallery.classList.remove("disabled");
+    }
+
+    function updateSlide() {
+      slideImage.style.opacity = 0;
+
+      setTimeout(() => {
+        slideImage.src = "images/photo" + currentSlide + ".jpg";
+        slideCounter.textContent = currentSlide + " / " + totalSlides;
+
+        if (slideCaptionEl) {
+          slideCaptionEl.textContent = slideCaptions[currentSlide] || "";
+        }
+
+        slideImage.onload = () => {
+          slideImage.style.opacity = 1;
+        };
+      }, 150);
+    }
+
+    function startSlideshow() {
+      enableGalleryTab();
+      setActiveTab("gallery");
+      slideshowSection.classList.remove("hidden");
+      updateSlide();
+
+      if (textMusic) textMusic.pause();
+      if (bgMusic) {
+        bgMusic.play().catch(() => {});
+      }
+
+      if (slideInterval) clearInterval(slideInterval);
+      slideInterval = setInterval(() => {
+        currentSlide = currentSlide === totalSlides ? 1 : currentSlide + 1;
+        updateSlide();
+      }, 4000);
+    }
+
+    memoriesYes.addEventListener("click", startSlideshow);
+    memoriesYes2.addEventListener("click", startSlideshow);
+    memoriesYes3.addEventListener("click", startSlideshow);
+
+    memoriesNo.addEventListener("click", () => {
+      memoriesQuestion.classList.add("hidden");
+      memoriesForce.classList.remove("hidden");
+    });
+
+    prevSlideBtn.addEventListener("click", () => {
+      currentSlide = currentSlide === 1 ? totalSlides : currentSlide - 1;
+      updateSlide();
+    });
+
+    nextSlideBtn.addEventListener("click", () => {
+      currentSlide = currentSlide === totalSlides ? 1 : currentSlide + 1;
+      updateSlide();
+    });
+
+    // Lightbox for slideshow image
+    slideImage.addEventListener("click", () => {
+      lightboxImg.src = slideImage.src;
+      lightboxBackdrop.classList.add("active");
+    });
+
+    lightboxClose.addEventListener("click", () => {
+      lightboxBackdrop.classList.remove("active");
+      lightboxImg.src = "";
+    });
+
+    lightboxBackdrop.addEventListener("click", (e) => {
+      if (e.target === lightboxBackdrop) {
+        lightboxBackdrop.classList.remove("active");
+        lightboxImg.src = "";
+      }
+    });
+
+    // Music tab controls
+    toggleTextMusicBtn.addEventListener("click", () => {
+      if (!textMusic) return;
+      if (textMusic.paused) {
+        if (bgMusic) bgMusic.pause();
+        textMusic.play().catch(() => {});
+      } else {
+        textMusic.pause();
+      }
+    });
+
+    toggleBgMusicBtn.addEventListener("click", () => {
+      if (!bgMusic) return;
+      if (bgMusic.paused) {
+        if (textMusic) textMusic.pause();
+        bgMusic.play().catch(() => {});
+      } else {
+        bgMusic.pause();
+      }
+    });
+  </script>
+</body>
+</html>
